@@ -1,0 +1,48 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Page Not Found | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+The requested page could not be found.
+Return to the Supermarket Sales Analysis project homepage.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="error-page container">
+
+    <div class="error-content">
+
+        <span class="eyebrow">ERROR / 404</span>
+
+        <h1>Page not found.</h1>
+
+        <p>
+            The page you are looking for may have been moved,
+            deleted or may never have existed.
+        </p>
+
+        <a href="{% url 'portfolio:home' %}"
+           class="button button-primary">
+
+            Return to Homepage
+
+        </a>
+
+        <div class="error-reference">
+
+            <span>SUPERMARKET SALES ANALYSIS</span>
+
+            <span>DATA VISUALISATION PROJECT</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+
+<article class="visualisation-card">
+
+    <!-- Chart Image -->
+    <a href="{% url 'portfolio:visualisation_detail' visualisation.slug %}"
+       class="visualisation-image-link"
+       aria-label="View {{ visualisation.title }}">
+
+        {% if visualisation.image %}
+
+            <img
+                src="{{ visualisation.image.url }}"
+                alt="{{ visualisation.title }}"
+                class="visualisation-image"
+                loading="lazy"
+            >
+
+        {% else %}
+
+            <div class="image-placeholder">
+                <p>Chart image not available</p>
+            </div>
+
+        {% endif %}
+
+    </a>
+
+
+    <!-- Card Content -->
+    <div class="visualisation-card-content">
+
+        <div class="visualisation-card-meta">
+
+            <span class="chart-type-label">
+                {{ visualisation.get_chart_type_display }}
+            </span>
+
+            <span class="chart-section-label">
+                {{ visualisation.section.title }}
+            </span>
+
+        </div>
+
+
+        <!-- Chart Title -->
+        <h3 class="visualisation-card-title">
+
+            <a href="{% url 'portfolio:visualisation_detail' visualisation.slug %}">
+
+                {{ visualisation.title }}
+
+            </a>
+
+        </h3>
+
+
+        <!-- Key Finding -->
+        <p class="visualisation-key-finding">
+
+            {{ visualisation.key_finding }}
+
+        </p>
+
+
+        <!-- Interpretation Link -->
+        <a href="{% url 'portfolio:visualisation_detail' visualisation.slug %}"
+           class="text-link">
+
+            Read interpretation
+
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+    </div>
+
+</article>

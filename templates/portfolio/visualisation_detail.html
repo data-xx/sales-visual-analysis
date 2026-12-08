@@ -1,0 +1,215 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+{{ visualisation.title }} | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+{{ visualisation.key_finding }}
+{% endblock %}
+
+
+{% block content %}
+
+<section class="visualisation-detail-section container">
+
+
+    <!-- BREADCRUMB -->
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+
+        <a href="{% url 'portfolio:home' %}">
+            Home
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'portfolio:analysis' %}">
+            Analysis
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'portfolio:analysis' %}?section={{ visualisation.section.slug }}">
+            {{ visualisation.section.title }}
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            {{ visualisation.title }}
+        </span>
+
+    </nav>
+
+
+    <!-- CHART HEADING -->
+
+    <header class="visualisation-detail-header">
+
+        <span class="eyebrow">
+            {{ visualisation.section.title }}
+        </span>
+
+        <h1>{{ visualisation.title }}</h1>
+
+        <div class="detail-meta">
+
+            <span>
+                {{ visualisation.get_chart_type_display }}
+            </span>
+
+            <span aria-hidden="true">·</span>
+
+            <span>
+                Added {{ visualisation.created_date|date:"F d, Y" }}
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- CHART IMAGE -->
+
+    <div class="visualisation-detail-image">
+
+        {% if visualisation.image %}
+
+            <button
+                type="button"
+                class="lightbox-trigger"
+                data-lightbox-src="{{ visualisation.image.url }}"
+                data-lightbox-alt="{{ visualisation.title }}"
+                aria-label="Enlarge {{ visualisation.title }}"
+            >
+
+                <img
+                    src="{{ visualisation.image.url }}"
+                    alt="{{ visualisation.title }}"
+                    class="detail-chart-image"
+                >
+
+            </button>
+
+            <p class="image-caption">
+                Figure: {{ visualisation.title }}.
+                Select the image to view it at a larger size.
+            </p>
+
+        {% else %}
+
+            <div class="empty-state">
+                <p>Chart image unavailable.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- KEY FINDING -->
+
+    <section class="key-finding-section">
+
+        <span class="eyebrow">KEY FINDING</span>
+
+        <p class="key-finding-text">
+            {{ visualisation.key_finding }}
+        </p>
+
+    </section>
+
+
+    <!-- INTERPRETATION -->
+
+    <section class="interpretation-section">
+
+        <div class="interpretation-heading">
+
+            <span class="eyebrow">ANALYTICAL COMMENTARY</span>
+
+            <h2>Interpretation</h2>
+
+        </div>
+
+
+        <div class="interpretation-body">
+
+            {{ visualisation.interpretation|linebreaks }}
+
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION BETWEEN CHARTS -->
+
+    <div class="visualisation-navigation">
+
+        <div class="previous-chart">
+
+            {% if previous_visualisation %}
+
+                <span>PREVIOUS VISUALISATION</span>
+
+                <a href="{% url 'portfolio:visualisation_detail' previous_visualisation.slug %}">
+
+                    ← {{ previous_visualisation.title }}
+
+                </a>
+
+            {% else %}
+
+                <span>BEGINNING OF SECTION</span>
+
+                <p>No previous visualisation.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="next-chart">
+
+            {% if next_visualisation %}
+
+                <span>NEXT VISUALISATION</span>
+
+                <a href="{% url 'portfolio:visualisation_detail' next_visualisation.slug %}">
+
+                    {{ next_visualisation.title }} →
+
+                </a>
+
+            {% else %}
+
+                <span>END OF SECTION</span>
+
+                <p>No further visualisations.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK TO GALLERY -->
+
+    <div class="back-to-gallery">
+
+        <a href="{% url 'portfolio:analysis' %}?section={{ visualisation.section.slug }}"
+           class="text-link">
+
+            ← Back to {{ visualisation.section.title }}
+
+        </a>
+
+    </div>
+
+
+</section>
+
+{% endblock %}

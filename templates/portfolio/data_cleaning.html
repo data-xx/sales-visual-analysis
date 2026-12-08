@@ -1,0 +1,360 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Data Cleaning and Preparation | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Explore the data preparation, quality checks and cleaning methodology
+used in the supermarket sales analysis project.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">02 / DATA PREPARATION</span>
+
+    <h1>Data Cleaning and Preparation</h1>
+
+    <p>
+        Examining the quality of the transaction dataset and
+        preparing the data for exploratory analysis.
+    </p>
+
+</section>
+
+
+<section class="report-content-section container">
+
+    <div class="report-layout">
+
+
+        <!-- PAGE SIDEBAR -->
+
+        <aside class="report-sidebar">
+
+            <span class="sidebar-label">IN THIS SECTION</span>
+
+            <nav aria-label="Data cleaning page navigation">
+
+                <a href="#overview">Overview</a>
+
+                <a href="#quality">Data Quality</a>
+
+                <a href="#preparation">Preparation Process</a>
+
+                <a href="#validation">Validation</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="report-main-content">
+
+
+            <!-- CLEANING OVERVIEW -->
+
+            <section id="overview" class="report-block">
+
+                <span class="eyebrow">PREPARATION METHODOLOGY</span>
+
+                <h2>Overview</h2>
+
+
+                {% if cleaning_section %}
+
+                    <div class="report-body">
+
+                        {{ cleaning_section.body|linebreaks }}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <h3>Data cleaning content not yet available.</h3>
+
+                        <p>
+                            Add a Report Section in Django admin with
+                            the slug "data-cleaning" to display your
+                            actual cleaning methodology here.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- DATA QUALITY -->
+
+            <section id="quality" class="report-block">
+
+                <span class="eyebrow">QUALITY ASSESSMENT</span>
+
+                <h2>Data Quality Considerations</h2>
+
+                <p>
+                    Before conducting exploratory data analysis,
+                    transaction data should be assessed for
+                    completeness, consistency and validity.
+                </p>
+
+
+                <div class="cleaning-item">
+
+                    <h3>Missing Values</h3>
+
+                    <p>
+                        Assess the dataset for null or missing values
+                        across all columns. Document any missing
+                        observations and the treatment applied.
+                    </p>
+
+                </div>
+
+
+                <div class="cleaning-item">
+
+                    <h3>Duplicate Records</h3>
+
+                    <p>
+                        Examine the dataset for duplicated records
+                        and determine whether any duplicates
+                        represent genuine repeated transactions
+                        or data-entry issues.
+                    </p>
+
+                </div>
+
+
+                <div class="cleaning-item">
+
+                    <h3>Data Types</h3>
+
+                    <p>
+                        Check that numerical variables are stored
+                        as appropriate numeric types and that
+                        transaction dates and times are correctly
+                        interpreted.
+                    </p>
+
+                </div>
+
+
+                <div class="cleaning-item">
+
+                    <h3>Data Consistency</h3>
+
+                    <p>
+                        Review categorical variables for inconsistent
+                        labels, unexpected values and differences
+                        in formatting.
+                    </p>
+
+                </div>
+
+
+                <div class="cleaning-item">
+
+                    <h3>Outliers and Unusual Values</h3>
+
+                    <p>
+                        Investigate unusually high or low values
+                        in numerical variables such as unit price,
+                        quantity, sales and customer ratings.
+                        Distinguish legitimate observations from
+                        potential data errors.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PREPARATION PROCESS -->
+
+            <section id="preparation" class="report-block">
+
+                <span class="eyebrow">DATA PROCESSING</span>
+
+                <h2>Preparation Process</h2>
+
+                <p>
+                    The following stages provide a framework
+                    for documenting the data preparation
+                    undertaken in Python.
+                </p>
+
+
+                <div class="process-list">
+
+                    <article class="process-item">
+
+                        <span class="process-number">01</span>
+
+                        <div>
+
+                            <h3>Data Importation</h3>
+
+                            <p>
+                                Load the supermarket sales dataset
+                                into a pandas DataFrame for inspection
+                                and analysis.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-item">
+
+                        <span class="process-number">02</span>
+
+                        <div>
+
+                            <h3>Initial Inspection</h3>
+
+                            <p>
+                                Examine the dimensions, column names,
+                                data types and sample records using
+                                pandas inspection methods.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-item">
+
+                        <span class="process-number">03</span>
+
+                        <div>
+
+                            <h3>Missing and Duplicate Checks</h3>
+
+                            <p>
+                                Evaluate completeness and duplication
+                                before deciding whether corrective
+                                action is necessary.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-item">
+
+                        <span class="process-number">04</span>
+
+                        <div>
+
+                            <h3>Data Type Verification</h3>
+
+                            <p>
+                                Verify numerical, categorical,
+                                date and time fields to ensure
+                                analytical compatibility.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-item">
+
+                        <span class="process-number">05</span>
+
+                        <div>
+
+                            <h3>Final Validation</h3>
+
+                            <p>
+                                Reassess the prepared dataset
+                                before performing statistical
+                                analysis and creating visualisations.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- VALIDATION -->
+
+            <section id="validation" class="report-block">
+
+                <span class="eyebrow">FINAL CHECKS</span>
+
+                <h2>Data Validation</h2>
+
+                <p>
+                    The prepared dataset should retain its expected
+                    structure and contain valid observations for
+                    subsequent analysis.
+                </p>
+
+
+                <div class="validation-note">
+
+                    <h3>Expected Dataset Structure</h3>
+
+                    <ul class="report-list">
+
+                        <li>1,000 transaction records.</li>
+
+                        <li>17 original dataset variables.</li>
+
+                        <li>Three supermarket branches.</li>
+
+                        <li>Transaction period from January to March 2019.</li>
+
+                        <li>Numerical variables suitable for statistical analysis.</li>
+
+                        <li>Categorical variables suitable for grouping and comparison.</li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- NEXT PAGE -->
+
+            <div class="report-navigation">
+
+                <span>CONTINUE READING</span>
+
+                <a href="{% url 'portfolio:analysis' %}">
+
+                    Explore the Visualisations →
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

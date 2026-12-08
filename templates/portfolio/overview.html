@@ -1,0 +1,306 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Project Overview | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Introduction, dataset description and structure of the supermarket
+sales data analysis project.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">01 / PROJECT BACKGROUND</span>
+
+    <h1>Project Overview</h1>
+   
+
+    <p>
+        Understanding the dataset, its structure and the
+        analytical objectives behind this investigation.
+    </p>
+
+</section>
+
+
+<!-- ==========================================
+     INTRODUCTION
+=========================================== -->
+
+<section class="report-content-section container">
+
+    <div class="report-layout">
+
+        <aside class="report-sidebar">
+
+            <span class="sidebar-label">IN THIS SECTION</span>
+
+            <nav aria-label="Overview page navigation">
+
+                <a href="#introduction">Introduction</a>
+
+                <a href="#objectives">Project Objectives</a>
+
+                <a href="#dataset">Dataset Overview</a>
+
+                <a href="#structure">Dataset Structure</a>
+
+            </nav>
+
+        </aside>
+
+
+        <div class="report-main-content">
+
+            <section id="introduction" class="report-block">
+
+                <span class="eyebrow">BACKGROUND</span>
+
+                <h2>Introduction</h2>
+
+
+                {% if introduction %}
+
+                    <div class="report-body">
+
+                        {{ introduction.body|linebreaks }}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-state">
+                       
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- PROJECT OBJECTIVES -->
+
+            <section id="objectives" class="report-block">
+
+                <span class="eyebrow">PURPOSE OF THE STUDY</span>
+
+                <h2>Project Objectives</h2>
+
+                <p>
+                    The analysis aims to examine the supermarket's
+                    transaction data and identify meaningful patterns
+                    that can support better business decisions.
+                </p>
+
+
+                <ul class="report-list">
+
+                    <li>
+                        Examine the distribution of sales,
+                        quantities and transaction values.
+                    </li>
+
+                    <li>
+                        Compare performance across the three
+                        supermarket branches.
+                    </li>
+
+                    <li>
+                        Investigate customer purchasing behaviour
+                        and product preferences.
+                    </li>
+
+                    <li>
+                        Explore relationships between numerical
+                        variables using statistical visualisations.
+                    </li>
+
+                    <li>
+                        Translate analytical findings into
+                        practical business recommendations.
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- DATASET OVERVIEW -->
+
+            <section id="dataset" class="report-block">
+
+                <span class="eyebrow">DATA SOURCE</span>
+
+                <h2>Dataset Overview</h2>
+
+
+                {% if data_overview %}
+
+                    <div class="report-body">
+
+                        {{ data_overview.body|safe|linebreaks }}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-state">
+                        The dataset overview has not been added yet.
+                        Add a Report Section with the slug
+                        "data-overview" through Django admin.
+                    </p>
+
+                {% endif %}
+
+
+                <div class="dataset-facts">
+
+                    <div class="dataset-fact">
+
+                        <span>Records</span>
+
+                        <strong>1,000</strong>
+
+                    </div>
+
+
+                    <div class="dataset-fact">
+
+                        <span>Branches</span>
+
+                        <strong>3</strong>
+
+                    </div>
+
+
+                    <div class="dataset-fact">
+
+                        <span>Columns</span>
+
+                        <strong>17</strong>
+
+                    </div>
+
+
+                    <div class="dataset-fact">
+
+                        <span>Period</span>
+
+                        <strong>Jan – Mar 2019</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DATASET STRUCTURE -->
+
+            <section id="structure" class="report-block">
+
+                <span class="eyebrow">DATA DICTIONARY</span>
+
+                <h2>Dataset Structure</h2>
+
+                <p>
+                    The dataset contains 17 variables describing
+                    transaction details, customer characteristics,
+                    product information and financial performance.
+                </p>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">No.</th>
+
+                                <th scope="col">Column</th>
+
+                                <th scope="col">Data Type</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for column in dataset_columns %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ forloop.counter|stringformat:"02d" }}
+                                    </td>
+
+                                    <td>
+                                        <strong>{{ column.name }}</strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="data-type">
+                                            {{ column.data_type }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+
+                                    <td colspan="3">
+                                        No dataset columns available.
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="table-caption">
+                    Table 1. Overview of the supermarket sales
+                    dataset variables and their expected data types.
+                </p>
+
+            </section>
+
+
+            <!-- NEXT PAGE -->
+
+            <div class="report-navigation">
+
+                <span>CONTINUE READING</span>
+
+                <a href="{% url 'portfolio:data_cleaning' %}">
+
+                    Data Cleaning and Preparation →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

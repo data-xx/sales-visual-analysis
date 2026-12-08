@@ -1,0 +1,118 @@
+
+/* ==================================================
+   CUSTOM DJANGO ADMIN STYLING
+================================================== */
+
+body,
+button,
+input,
+select,
+textarea,
+table {
+    font-family: "Poppins", sans-serif !important;
+}
+
+
+body {
+    font-weight: 400;
+}
+
+
+#header {
+    background-color: #0F5C5C;
+}
+
+
+#branding h1,
+#branding h1 a {
+    color: #FFFFFF;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+
+#user-tools {
+    font-family: "Poppins", sans-serif;
+}
+
+
+div.breadcrumbs {
+    background-color: #EEECE5;
+    color: #1E1E1E;
+}
+
+
+div.breadcrumbs a {
+    color: #0F5C5C;
+}
+
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background-color: #0F5C5C;
+    font-weight: 500;
+}
+
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    border-radius: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+}
+
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+    background-color: #0F5C5C;
+}
+
+
+.button.default:hover,
+input[type="submit"].default:hover {
+    background-color: #094747;
+}
+
+
+a:link,
+a:visited {
+    color: #0F5C5C;
+}
+
+
+a:hover {
+    color: #D9822B;
+}
+
+
+#changelist-filter h2 {
+    background-color: #0F5C5C;
+}
+
+
+input,
+select,
+textarea {
+    font-family: "Poppins", sans-serif;
+}
+
+
+th {
+    font-weight: 600;
+}
+
+
+.object-tools a {
+    background-color: #0F5C5C;
+    border-radius: 0;
+}
+
+
+.object-tools a:hover {
+    background-color: #094747;
+}

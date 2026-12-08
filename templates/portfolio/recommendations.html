@@ -1,0 +1,125 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Business Recommendations | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Practical business recommendations based on supermarket sales
+performance, customer behaviour and product analysis.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">06 / BUSINESS STRATEGY</span>
+
+    <h1>Business Recommendations</h1>
+
+    <p>
+        Practical actions informed by the patterns,
+        relationships and opportunities identified
+        during the supermarket sales analysis.
+    </p>
+
+</section>
+
+
+<section class="recommendations-section container">
+
+
+    <div class="recommendations-introduction">
+
+        <span class="eyebrow">FROM ANALYSIS TO ACTION</span>
+
+        <h2>Turning Findings into Decisions</h2>
+
+        <p>
+            The recommendations below are intended to help
+            management improve operational efficiency,
+            customer experience and commercial performance.
+        </p>
+
+    </div>
+
+
+    {% if recommendations %}
+
+        <div class="recommendations-list">
+
+            {% for recommendation in recommendations %}
+
+                <article class="recommendation-item">
+
+                    <div class="recommendation-number">
+
+                        {{ forloop.counter|stringformat:"02d" }}
+
+                    </div>
+
+
+                    <div class="recommendation-content">
+
+                        <div class="recommendation-heading">
+
+                            <h3>{{ recommendation.title }}</h3>
+
+
+                            <span class="priority-label priority-{{ recommendation.priority|lower }}">
+
+                                {{ recommendation.priority }} Priority
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="recommendation-description">
+
+                            {{ recommendation.description|linebreaks }}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h2>No recommendations have been added yet.</h2>
+
+            <p>
+                Add your business recommendations through
+                the Django administration panel.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="report-navigation">
+
+        <span>FINAL SECTION</span>
+
+        <a href="{% url 'portfolio:conclusion' %}">
+
+            Read the Project Conclusion →
+
+        </a>
+
+    </div>
+
+
+</section>
+
+{% endblock %}

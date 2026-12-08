@@ -1,0 +1,97 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Key Insights | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Twelve key findings from the exploratory analysis of supermarket
+sales transactions across three branches.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">04 / FINDINGS</span>
+
+    <h1>Key Insights</h1>
+
+    <p>
+        What does the transaction data reveal about sales,
+        customers, products and supermarket performance?
+        These findings summarise the most important observations
+        from the exploratory analysis.
+    </p>
+
+</section>
+
+
+<section class="insights-section container">
+
+    {% if insights %}
+
+        <div class="insights-list">
+
+            {% for insight in insights %}
+
+                <article class="insight-item">
+
+                    <div class="insight-number">
+
+                        {{ insight.number|stringformat:"02d" }}
+
+                    </div>
+
+
+                    <div class="insight-content">
+
+                        <h2>{{ insight.title }}</h2>
+
+                        <div class="insight-description">
+
+                            {{ insight.text|linebreaks }}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h2>No insights have been added yet.</h2>
+
+            <p>
+                Add your analytical findings through the
+                Key Insights section of Django admin.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="report-navigation">
+
+        <span>CONTINUE READING</span>
+
+        <a href="{% url 'portfolio:questions' %}">
+
+            Business Intelligence Questions →
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

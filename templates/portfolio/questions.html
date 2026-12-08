@@ -1,0 +1,128 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Business Intelligence Questions | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Answers to business intelligence questions derived from
+the supermarket sales exploratory data analysis.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">05 / BUSINESS INTELLIGENCE</span>
+
+    <h1>Business Intelligence Questions</h1>
+
+    <p>
+        Translating the analytical findings into answers
+        to practical questions about supermarket performance,
+        customer behaviour and business opportunities.
+    </p>
+
+</section>
+
+
+<section class="questions-section container">
+
+    <div class="questions-introduction">
+
+        <div>
+
+            <span class="eyebrow">QUESTIONS AND ANSWERS</span>
+
+            <h2>What does the data tell us?</h2>
+
+        </div>
+
+        <p>
+            Select a question to explore its answer.
+            Each response should be supported by observations
+            from the transaction dataset and visualisations.
+        </p>
+
+    </div>
+
+
+    {% if questions %}
+
+        <div class="questions-list">
+
+            {% for item in questions %}
+
+                <details class="question-item">
+
+                    <summary>
+
+                        <span class="question-number">
+
+                            Q{{ item.number|stringformat:"02d" }}
+
+                        </span>
+
+
+                        <span class="question-title">
+
+                            {{ item.question }}
+
+                        </span>
+
+
+                        <span class="question-toggle"
+                              aria-hidden="true">
+
+                            +
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="question-answer">
+
+                        {{ item.answer|linebreaks }}
+
+                    </div>
+
+                </details>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h2>No business questions available.</h2>
+
+            <p>
+                Add your questions and answers through
+                Django administration.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="report-navigation">
+
+        <span>CONTINUE READING</span>
+
+        <a href="{% url 'portfolio:recommendations' %}">
+
+            Business Recommendations →
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

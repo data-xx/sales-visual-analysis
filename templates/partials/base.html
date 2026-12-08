@@ -1,0 +1,72 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="{% block meta_description %}An exploratory data analysis and visualisation project examining supermarket sales performance across three branches.{% endblock %}">
+
+    <title>
+        {% block title %}Supermarket Sales Analysis{% endblock %}
+    </title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+    <!-- Website Header -->
+    <header class="site-header">
+
+        {% include 'partials/navbar.html' %}
+
+    </header>
+
+
+    <!-- Main Website Content -->
+    <main id="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Website Footer -->
+    <footer class="site-footer">
+
+        {% include 'partials/footer.html' %}
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="{% static 'js/main.js' %}" defer></script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

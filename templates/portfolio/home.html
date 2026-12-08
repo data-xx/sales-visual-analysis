@@ -1,0 +1,333 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Supermarket Sales Analysis | Data Visualisation Project
+{% endblock %}
+
+{% block meta_description %}
+Explore supermarket sales performance, customer behaviour and
+business insights through Python-based data analysis and visualisation.
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ==========================================
+     HOMEPAGE INTRODUCTION
+=========================================== -->
+
+<section class="home-intro container">
+
+    <div class="eyebrow">
+        DATA ANALYSIS / BUSINESS INTELLIGENCE / 2019
+    </div>
+
+    <div class="home-intro-content">
+
+        <div class="home-intro-main">
+
+            <h1>
+                Supermarket Sales:
+                <span>Understanding the Numbers Behind Retail Performance.</span>
+            </h1>
+
+            <p class="home-description">
+                An exploratory analysis of 1,000 supermarket transactions
+                across three branches, examining sales performance,
+                customer purchasing behaviour, product preferences
+                and opportunities for business improvement.
+            </p>
+
+            <div class="home-actions">
+
+                <a href="{% url 'portfolio:analysis' %}"
+                   class="button button-primary">
+
+                    Explore the Analysis
+
+                </a>
+
+                <a href="{% url 'portfolio:overview' %}"
+                   class="button button-secondary">
+
+                    Read Project Overview
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <aside class="home-project-note">
+
+            <span class="note-label">PROJECT PERIOD</span>
+
+            <p>January – March 2019</p>
+
+            <span class="note-label">DATASET</span>
+
+            <p>1,000 Transactions</p>
+
+            <span class="note-label">LOCATIONS</span>
+
+            <p>Alex, Cairo and Giza</p>
+
+            <span class="note-label">ANALYTICAL TOOLS</span>
+
+            <p>Python · Pandas · Matplotlib · Seaborn · Plotly</p>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PROJECT STATISTICS
+=========================================== -->
+
+<section class="metrics-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">AT A GLANCE</span>
+
+            <h2>The Dataset in Numbers</h2>
+
+            <p>
+                A snapshot of the supermarket transaction dataset
+                used throughout this analysis.
+            </p>
+
+        </div>
+
+
+        {% if metrics %}
+
+            <div class="metrics-grid">
+
+                {% for metric in metrics %}
+
+                    <article class="metric-item">
+
+                        <span class="metric-label">
+                            {{ metric.label }}
+                        </span>
+
+                        <h3 class="metric-value">
+                            {{ metric.value }}
+                        </h3>
+
+                        {% if metric.note %}
+
+                            <p class="metric-note">
+                                {{ metric.note }}
+                            </p>
+
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                No project metrics have been added yet.
+                Add your statistics through the Django admin panel.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FEATURED VISUALISATIONS
+=========================================== -->
+
+<section class="featured-section container">
+
+    <div class="section-heading section-heading-row">
+
+        <div>
+
+            <span class="eyebrow">SELECTED ANALYSIS</span>
+
+            <h2>Featured Visualisations</h2>
+
+            <p>
+                A selection of charts highlighting important
+                patterns and relationships in the dataset.
+            </p>
+
+        </div>
+
+        <a href="{% url 'portfolio:analysis' %}" class="text-link">
+            View all visualisations →
+        </a>
+
+    </div>
+
+
+    {% if featured_visualisations %}
+
+        <div class="visualisation-grid">
+
+            {% for visualisation in featured_visualisations %}
+
+                {% include 'partials/visualisation_card.html' %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No featured visualisations yet.</h3>
+
+            <p>
+                Upload your charts through the Django admin
+                and mark selected visualisations as featured.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ==========================================
+     ANALYSIS SECTIONS
+=========================================== -->
+
+<section class="analysis-sections-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">EXPLORE THE REPORT</span>
+
+            <h2>Explore the Analysis</h2>
+
+            <p>
+                The visualisation work is organised into
+                analytical sections to make the findings
+                easier to explore.
+            </p>
+
+        </div>
+
+
+        {% if sections %}
+
+            <div class="analysis-section-grid">
+
+                {% for section in sections %}
+
+                    <a href="{% url 'portfolio:analysis' %}?section={{ section.slug }}"
+                       class="analysis-section-item">
+
+                        <span class="section-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <div class="analysis-section-content">
+
+                            <h3>{{ section.title }}</h3>
+
+                            <p>
+                                {% if section.short_description %}
+
+                                    {{ section.short_description }}
+
+                                {% else %}
+
+                                    Explore the visualisations and
+                                    findings in this section.
+
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                        <span class="section-arrow" aria-hidden="true">
+                            →
+                        </span>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                No analysis sections have been created yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PROJECT NAVIGATION
+=========================================== -->
+
+<section class="home-report-section container">
+
+    <div class="report-callout">
+
+        <div>
+
+            <span class="eyebrow">BEYOND THE CHARTS</span>
+
+            <h2>From Data Analysis to Business Decisions</h2>
+
+            <p>
+                Explore the key findings, business intelligence
+                questions and recommendations developed from
+                the supermarket sales analysis.
+            </p>
+
+        </div>
+
+
+        <div class="report-links">
+
+            <a href="{% url 'portfolio:insights' %}">
+                Key Insights →
+            </a>
+
+            <a href="{% url 'portfolio:questions' %}">
+                Business Questions →
+            </a>
+
+            <a href="{% url 'portfolio:recommendations' %}">
+                Recommendations →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

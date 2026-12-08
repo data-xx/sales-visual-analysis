@@ -1,0 +1,100 @@
+
+{% load static %}
+
+<nav class="navbar container" aria-label="Main navigation">
+
+    <!-- Project Logo / Name -->
+    <a href="{% url 'portfolio:home' %}" class="navbar-brand">
+
+        <span class="brand-title">
+            SUPERMARKET
+        </span>
+
+        <span class="brand-subtitle">
+            SALES ANALYSIS
+        </span>
+
+    </a>
+
+
+    <!-- Mobile Menu Button -->
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navbar-menu"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <!-- Navigation Links -->
+    <div class="navbar-menu" id="navbar-menu">
+
+        <ul class="navbar-links">
+
+            <li>
+                <a href="{% url 'portfolio:home' %}"
+                   class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:overview' %}"
+                   class="{% if request.resolver_match.url_name == 'overview' %}active{% endif %}">
+                    Overview
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:analysis' %}"
+                   class="{% if request.resolver_match.url_name == 'analysis' or request.resolver_match.url_name == 'visualisation_detail' %}active{% endif %}">
+                    Analysis
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:insights' %}"
+                   class="{% if request.resolver_match.url_name == 'insights' %}active{% endif %}">
+                    Insights
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:questions' %}"
+                   class="{% if request.resolver_match.url_name == 'questions' %}active{% endif %}">
+                    BI Questions
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:recommendations' %}"
+                   class="{% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}">
+                    Recommendations
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{% url 'portfolio:conclusion' %}"
+                   class="{% if request.resolver_match.url_name == 'conclusion' %}active{% endif %}">
+                    Conclusion
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>

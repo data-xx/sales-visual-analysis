@@ -1,0 +1,202 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Visualisation Gallery | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Explore the complete collection of supermarket sales data
+visualisations, including statistical charts and business dashboards.
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="page-header container">
+
+    <span class="eyebrow">03 / EXPLORATORY DATA ANALYSIS</span>
+
+    <h1>Visualisation Gallery</h1>
+
+    <p>
+        A visual exploration of supermarket sales,
+        customer behaviour, product performance and
+        relationships between variables.
+    </p>
+
+</section>
+
+
+<!-- ANALYSIS GALLERY -->
+
+<section class="analysis-gallery-section container">
+
+
+    <!-- SECTION FILTER -->
+
+    <div class="gallery-filter">
+
+        <div class="gallery-filter-heading">
+
+            <span class="eyebrow">BROWSE BY CATEGORY</span>
+
+            <h2>Explore the Analysis</h2>
+
+        </div>
+
+
+        <div class="filter-options">
+
+            <a href="{% url 'portfolio:analysis' %}"
+               class="filter-link {% if not selected_section_slug %}active{% endif %}">
+
+                All Visualisations
+
+            </a>
+
+
+            {% for section in sections %}
+
+                <a href="{% url 'portfolio:analysis' %}?section={{ section.slug }}"
+                   class="filter-link {% if selected_section_slug == section.slug %}active{% endif %}">
+
+                    {{ section.title }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SELECTED SECTION INFORMATION -->
+
+    {% if selected_section %}
+
+        <div class="selected-section-intro">
+
+            <span class="eyebrow">SELECTED CATEGORY</span>
+
+            <h2>{{ selected_section.title }}</h2>
+
+            {% if selected_section.short_description %}
+
+                <p>{{ selected_section.short_description }}</p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- GROUPED VISUALISATIONS -->
+
+    {% if sections %}
+
+        {% for section in sections %}
+
+            {% if section.visualisations.all %}
+
+                <section class="gallery-section">
+
+                    <div class="gallery-section-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                ANALYSIS CATEGORY
+                            </span>
+
+                            <h2>{{ section.title }}</h2>
+
+                            {% if section.short_description %}
+
+                                <p>
+                                    {{ section.short_description }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <span class="gallery-section-number">
+
+                            {{ forloop.counter|stringformat:"02d" }}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="visualisation-grid">
+
+                        {% for visualisation in section.visualisations.all %}
+
+                            {% include 'partials/visualisation_card.html' %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h2>No analysis sections available.</h2>
+
+            <p>
+                Create your analysis sections through
+                the Django administration panel.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- EMPTY VISUALISATION STATE -->
+
+    {% if not selected_section and not sections %}
+
+        <p class="empty-state">
+            No visualisations have been added yet.
+        </p>
+
+    {% endif %}
+
+
+    {% if selected_section and not selected_section.visualisations.all %}
+
+        <div class="empty-state">
+
+            <h3>No visualisations in this section yet.</h3>
+
+            <a href="{% url 'portfolio:analysis' %}"
+               class="text-link">
+
+                View all visualisations →
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
+</section>
+
+{% endblock %}

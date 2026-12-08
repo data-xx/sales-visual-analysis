@@ -1,0 +1,161 @@
+
+{% extends 'partials/base.html' %}
+
+{% block title %}
+Conclusion | Supermarket Sales Analysis
+{% endblock %}
+
+{% block meta_description %}
+Final conclusions from the supermarket sales data analysis,
+including the major findings and business implications.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-header container">
+
+    <span class="eyebrow">07 / FINAL REFLECTION</span>
+
+    <h1>Conclusion</h1>
+
+    <p>
+        Bringing together the analytical findings and
+        business implications of the supermarket sales study.
+    </p>
+
+</section>
+
+
+<section class="conclusion-section container">
+
+    <div class="conclusion-layout">
+
+        <div class="conclusion-main">
+
+            <span class="eyebrow">PROJECT SUMMARY</span>
+
+            <h2>What the Analysis Reveals</h2>
+
+
+            {% if conclusion_section %}
+
+                <div class="conclusion-body">
+
+                    {{ conclusion_section.body|linebreaks }}
+
+                </div>
+
+                {% if conclusion_section.image %}
+
+                    <figure class="conclusion-image">
+
+                        <img
+                            src="{{ conclusion_section.image.url }}"
+                            alt="{{ conclusion_section.title }}"
+                            loading="lazy"
+                        >
+
+                        <figcaption>
+                            {{ conclusion_section.title }}
+                        </figcaption>
+
+                    </figure>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>Conclusion not yet available.</h3>
+
+                    <p>
+                        Create a Report Section with the slug
+                        "conclusion" through Django admin.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <aside class="conclusion-sidebar">
+
+            <span class="eyebrow">PROJECT PROFILE</span>
+
+            <div class="conclusion-detail">
+
+                <span>Dataset</span>
+
+                <strong>Supermarket Sales</strong>
+
+            </div>
+
+
+            <div class="conclusion-detail">
+
+                <span>Observations</span>
+
+                <strong>1,000 Transactions</strong>
+
+            </div>
+
+
+            <div class="conclusion-detail">
+
+                <span>Branches</span>
+
+                <strong>Alex, Cairo and Giza</strong>
+
+            </div>
+
+
+            <div class="conclusion-detail">
+
+                <span>Study Period</span>
+
+                <strong>January – March 2019</strong>
+
+            </div>
+
+
+            <div class="conclusion-detail">
+
+                <span>Analysis Tools</span>
+
+                <strong>Python and Data Visualisation Libraries</strong>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <div class="conclusion-footer">
+
+        <span class="eyebrow">END OF PROJECT REPORT</span>
+
+        <h2>Explore the Visualisations Again</h2>
+
+        <p>
+            Return to the visualisation gallery to examine
+            the charts and their interpretations in more detail.
+        </p>
+
+        <a href="{% url 'portfolio:analysis' %}"
+           class="button button-primary">
+
+            Return to Analysis
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
