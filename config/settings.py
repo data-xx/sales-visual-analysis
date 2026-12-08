@@ -23,7 +23,7 @@ SECRET_KEY = "django-insecure-replace-this-with-your-own-secret-key"
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['salesanalysis.pythonanywhere.com']
 
 
 # --------------------------------------------------
